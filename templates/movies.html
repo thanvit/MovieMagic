@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Movies | Movie Magic</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            MOVIE<span>MAGIC</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/movies">Movies</a>
+        </div>
+
+        <div class="nav-buttons">
+
+            {% if session.get('user_id') %}
+
+                <span class="welcome-user">
+                    Hi, {{ session.get('user_name') }}
+                </span>
+
+                <a href="/logout" class="login-btn">Logout</a>
+
+            {% else %}
+
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="register-btn">Sign Up</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Movie Heading -->
+    <section class="listing-header">
+
+        <p class="tagline">FIND YOUR NEXT FAVOURITE</p>
+
+        <h1>Explore Movies</h1>
+
+        <p>Discover movies and find your perfect cinema experience.</p>
+
+    </section>
+
+
+    <!-- Search and Filters -->
+    <section class="search-section">
+
+        <form action="/movies" method="GET" class="filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search movie name..."
+                value="{{ search }}"
+            >
+
+            <select name="genre">
+
+                <option value="">All Genres</option>
+
+                {% for item in ['Action', 'Adventure', 'Comedy',
+                'Drama', 'Sci-Fi', 'Thriller'] %}
+
+                    <option value="{{ item }}"
+                    {% if selected_genre == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <select name="language">
+
+                <option value="">All Languages</option>
+
+                {% for item in ['English', 'Hindi'] %}
+
+                    <option value="{{ item }}"
+                    {% if selected_language == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <select name="location">
+
+                <option value="">All Locations</option>
+
+                {% for item in ['Hyderabad', 'Bangalore', 'Chennai'] %}
+
+                    <option value="{{ item }}"
+                    {% if selected_location == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <button type="submit" class="explore-btn">
+                Search
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Movie Results -->
+    <section class="movies-section">
+
+        <div class="section-heading">
+
+            <h2>Available Movies</h2>
+
+            <span class="movie-count">
+                {{ movies|length }} Results
+            </span>
+
+        </div>
+
+
+        <div class="movie-grid">
+
+            {% for movie in movies %}
+
+                <div class="movie-card">
+
+                  <div class="movie-poster {{ movie.poster }}">
+
+    {% if movie.image %}
+        <img src="{{ movie.image }}"
+             alt="{{ movie.title }} Poster"
+             class="poster-image">
+    {% endif %}
+
+    <span class="rating">
+        ★ {{ movie.rating }}
+    </span>
+
+    <div class="poster-title">
+        {{ movie.title }}
+    </div>
+
+</div>
+                    <div class="movie-info">
+
+                        <h3>{{ movie.title }}</h3>
+
+                        <p>{{ movie.genre }} · {{ movie.language }}</p>
+
+                        <p>{{ movie.duration }}</p>
+
+                        <p>{{ movie.location }}</p>
+
+                        <a href="{{ url_for('movie_details', movie_id=movie.id) }}"
+                        class="book-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="no-results">
+
+                    <h3>No movies found</h3>
+
+                    <p>Try changing your search or filters.</p>
+
+                    <a href="/movies" class="explore-btn">
+                        View All Movies
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <h3>MOVIE MAGIC</h3>
+
+        <p>Your movie. Your seat. Your experience.</p>
+
+        <p>© 2026 Movie Magic. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

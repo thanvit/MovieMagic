@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Showtime | Movie Magic</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">MOVIE<span>MAGIC</span></a>
+    <a href="/movies" class="login-btn">Back to Movies</a>
+</nav>
+
+<section class="booking-header">
+    <p class="tagline">YOUR CINEMA EXPERIENCE</p>
+    <h1>{{ movie.title }}</h1>
+    <p>Select your preferred showtime.</p>
+</section>
+
+<section class="showtime-section">
+
+    <h2>Available Showtimes</h2>
+
+    <div class="showtime-grid">
+
+        {% for show in shows %}
+
+        <div class="show-card">
+
+            <h3>{{ show.theatre }}</h3>
+
+            <p>{{ show.location }}</p>
+
+            <p>{{ show.show_date }}</p>
+
+            <h2>{{ show.show_time }}</h2>
+
+            <p>₹{{ show.ticket_price }} per ticket</p>
+
+            <a href="{{ url_for('seat_selection', show_id=show.id) }}"
+            class="book-btn">
+                Select Seats
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>No showtimes available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>

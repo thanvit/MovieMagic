@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ movie.title }} | Movie Magic</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            MOVIE<span>MAGIC</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/movies">Movies</a>
+        </div>
+
+        <div class="nav-buttons">
+
+            {% if session.get('user_id') %}
+
+                <span class="welcome-user">
+                    Hi, {{ session.get('user_name') }}
+                </span>
+
+                <a href="/logout" class="login-btn">Logout</a>
+
+            {% else %}
+
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="register-btn">Sign Up</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <section class="details-section">
+
+       <div class="details-poster {{ movie.poster }}">
+
+    <img src="{{ movie.image }}"
+         alt="{{ movie.title }} Poster"
+         class="details-poster-image"
+         onerror="this.style.display='none'">
+
+    <span class="rating">
+        ★ {{ movie.rating }}
+    </span>
+
+    <h1>{{ movie.title }}</h1>
+
+</div>
+        <div class="details-content">
+
+            <p class="tagline">MOVIE DETAILS</p>
+
+            <h1>{{ movie.title }}</h1>
+
+            <p class="details-description">
+                {{ movie.description }}
+            </p>
+
+            <div class="details-list">
+
+                <p><strong>Genre:</strong> {{ movie.genre }}</p>
+
+                <p><strong>Language:</strong> {{ movie.language }}</p>
+
+                <p><strong>Rating:</strong> ★ {{ movie.rating }}</p>
+
+                <p><strong>Duration:</strong> {{ movie.duration }}</p>
+
+                <p><strong>Location:</strong> {{ movie.location }}</p>
+
+            </div>
+
+
+           {% if session.get('user_id') %}
+
+    <a href="{{ url_for('showtimes', movie_id=movie.id) }}"
+    class="explore-btn">
+        Book Tickets
+    </a>
+
+{% else %}
+
+    <a href="/login" class="explore-btn">
+        Login to Book Tickets
+    </a>
+
+{% endif %}
+            <br><br>
+
+            <a href="/movies" class="back-home">
+                ← Back to Movies
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <h3>MOVIE MAGIC</h3>
+
+        <p>Your movie. Your seat. Your experience.</p>
+
+    </footer>
+
+</body>
+</html>
+<div style="text-align:center; margin-top:35px;">
+    <a href="/movies" class="explore-btn">
+        Explore All Movies
+    </a>
+</div>

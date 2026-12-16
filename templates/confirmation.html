@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmed | Movie Magic</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .confirmation-container {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            background: #153d2b;
+            color: #4ade80;
+            border-radius: 50%;
+            font-size: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .confirmation-container h1 {
+            color: #4ade80;
+            margin-bottom: 12px;
+        }
+
+        .confirmation-container > p {
+            color: #aaa;
+        }
+
+        .ticket-card {
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .ticket-card h2 {
+            color: #f5c518;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .ticket-card p {
+            color: #ccc;
+            padding: 9px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .ticket-card strong {
+            color: white;
+        }
+
+        .ticket-card h3 {
+            color: #4ade80;
+            margin-top: 20px;
+        }
+
+        .booking-status {
+            color: #4ade80 !important;
+            font-weight: bold;
+            text-align: center;
+            border: none !important;
+        }
+
+        .booking-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .explore-btn,
+        .back-home {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .explore-btn {
+            background: #f5c518;
+            color: #111;
+        }
+
+        .back-home {
+            background: #333;
+            color: white;
+        }
+
+        .reference {
+            color: #f5c518 !important;
+            word-break: break-word;
+        }
+
+        @media(max-width: 500px) {
+            .ticket-card {
+                padding: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">MOVIE<span>MAGIC</span></a>
+</nav>
+
+<section class="confirmation-container">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Booking Successful!</h1>
+
+    <p>Your movie tickets have been successfully booked.</p>
+
+    <div class="ticket-card">
+
+        <h2>{{ movie.title }}</h2>
+
+        <p>
+            Booking Reference:
+            <strong class="reference">
+                {{ booking.booking_reference }}
+            </strong>
+        </p>
+
+        <p>Theatre: <strong>{{ booking.theatre }}</strong></p>
+
+        <p>Location: <strong>{{ booking.location }}</strong></p>
+
+        <p>Date: <strong>{{ booking.show_date }}</strong></p>
+
+        <p>Time: <strong>{{ booking.show_time }}</strong></p>
+
+        <p>
+            Seats:
+            <strong>{{ selected_seats | join(', ') }}</strong>
+        </p>
+
+        <p>
+            Booking Status:
+            <strong class="booking-status">
+                {{ booking.booking_status }}
+            </strong>
+        </p>
+
+        <h3>
+            Total Amount:
+            ₹{{ "%.2f"|format(booking.total_amount) }}
+        </h3>
+
+    </div>
+
+    <div class="booking-actions">
+
+        <a href="{{ url_for('my_bookings') }}"
+           class="explore-btn">
+            My Bookings
+        </a>
+
+        <a href="{{ url_for('movie_list') }}"
+           class="back-home">
+            Book More Movies
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

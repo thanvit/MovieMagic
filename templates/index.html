@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Magic | Book Your Experience</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        {% if session.get('user_id') %}
+    <a href="{{ url_for('my_bookings') }}">
+        My Bookings
+    </a>
+{% endif %}
+
+        <div class="logo">
+            MOVIE<span>MAGIC</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/movies">Movies</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="nav-buttons">
+
+    {% if session.get('user_id') %}
+
+        <span class="welcome-user">
+            Hi, {{ session.get('user_name') }}
+        </span>
+
+        <a href="/logout" class="login-btn">Logout</a>
+
+    {% else %}
+
+        <a href="/login" class="login-btn">Login</a>
+
+        <a href="/register" class="register-btn">Sign Up</a>
+
+    {% endif %}
+
+</div>
+
+    </nav>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+    <!-- Background Movie Slideshow -->
+    <div class="hero-slideshow">
+
+        {% for movie in movies %}
+
+            {% if movie.image %}
+
+                <div class="hero-slide"
+                     style="background-image: url('{{ movie.image }}');">
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    <div class="hero-content">
+
+            <p class="tagline">YOUR CINEMA EXPERIENCE STARTS HERE</p>
+
+            <h1>
+                Movies are better
+                <span>on the big screen.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover the latest movies, choose your favourite
+                seats and book your tickets with Movie Magic.
+            </p>
+
+            <a href="#movies" class="explore-btn">
+                Explore Movies
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Movies Section -->
+    <section class="movies-section" id="movies">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="tagline">FIND YOUR NEXT FAVOURITE</p>
+                <h2>Now Showing</h2>
+            </div>
+
+            <span class="movie-count">
+                {{ movies|length }} Movies Available
+            </span>
+
+        </div>
+
+<div class="movie-grid">
+
+    {% for movie in movies %}
+
+    <div class="movie-card">
+
+        <!-- Movie Poster -->
+        <div class="movie-poster {{ movie.poster }}">
+
+            <img src="{{ movie.image }}"
+                 alt="{{ movie.title }} Poster"
+                 class="poster-image"
+                 onerror="this.style.display='none'">
+
+            <span class="rating">
+                ★ {{ movie.rating }}
+            </span>
+
+            <div class="poster-title">
+                {{ movie.title }}
+            </div>
+
+        </div>
+
+        <!-- Movie Information -->
+        <div class="movie-info">
+
+            <h3>{{ movie.title }}</h3>
+
+            <p>{{ movie.genre }} · {{ movie.language }}</p>
+
+            <p>{{ movie.duration }}</p>
+
+            <a href="{{ url_for('movie_details', movie_id=movie.id) }}"
+               class="book-btn">
+                View Details
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+        <div style="text-align:center; margin-top:35px;">
+    <a href="/movies" class="explore-btn">
+        Explore All Movies
+    </a>
+</div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+
+        <h2>Experience Movies Differently</h2>
+
+        <p>
+            Movie Magic makes discovering movies and booking
+            cinema tickets simple, convenient and enjoyable.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>MOVIE MAGIC</h3>
+
+        <p>Your movie. Your seat. Your experience.</p>
+
+        <p>© 2026 Movie Magic. All rights reserved.</p>
+
+    </footer>
+    <script>
+
+    const slides = document.querySelectorAll(".hero-slide");
+
+    let currentSlide = 0;
+
+    if (slides.length > 0) {
+
+        slides[0].classList.add("active");
+
+        setInterval(() => {
+
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+
+        }, 5000);
+
+    }
+
+</script>
+
+</body>
+</html>
+

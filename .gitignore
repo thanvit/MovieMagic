@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+instance/*.db
+
+# IDE settings
+.vscode/
+
+# Debug logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Backup and archive files
+*.zip
+*.bak
+
+# Temporary files
+*.tmp
+
+# Ignore all SQLite databases
+**/instance/*.db
