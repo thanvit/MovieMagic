@@ -813,8 +813,11 @@ footer p {
 }
 
 .seat.selected {
-    background: #7954d8;
+    background-color: #7954d8 !important;
+    color: #ffffff;
+    border: 1px solid #a78bfa;
     cursor: pointer;
+    box-shadow: 0 0 10px rgba(121, 84, 216, 0.35);
 }
 
 .seat.occupied {
