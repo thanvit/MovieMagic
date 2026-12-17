@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +8,7 @@
     <title>Select Seats | Movie Magic</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
@@ -19,61 +18,35 @@
     <a href="/movies" class="login-btn">Movies</a>
 </nav>
 
-
 <section class="seat-page">
 
-    <div class="seat-heading">
-        <p class="tagline">YOUR CINEMA EXPERIENCE</p>
+    <h1>{{ movie.title }}</h1>
 
-        <h1>{{ movie.title }}</h1>
+    <p>{{ show.theatre }} · {{ show.show_time }}</p>
 
-        <p>
-            {{ show.theatre }} · {{ show.location }}
-        </p>
+    <p class="seat-price">
+        Ticket Price: ₹{{ show.ticket_price }}
+    </p>
 
-        <p>
-            {{ show.show_date }} · {{ show.show_time }}
-        </p>
-
-        <p class="seat-price">
-            Ticket Price: ₹{{ show.ticket_price }}
-        </p>
+    <div class="seat-legend">
+        <span><i class="legend available"></i> Available</span>
+        <span><i class="legend selected"></i> Selected</span>
+        <span><i class="legend occupied"></i> Booked</span>
     </div>
 
-
-    <!-- Seat Legend -->
-    <div class="seat-legend">
-
-    <span>
-        <i class="legend available"></i>
-        Available
-    </span>
-
-    <span>
-        <i class="legend selected"></i>
-        Selected
-    </span>
-
-    <span>
-        <i class="legend occupied"></i>
-        Booked
-    </span>
-
-</div>
-
-
-    <!-- Cinema Screen -->
+    <!-- CINEMA SCREEN -->
 
     <div class="cinema-screen-container">
-        <div class="screen">
+
+        <div class="cinema-screen">
             SCREEN
         </div>
 
         <p>ALL EYES THIS WAY</p>
+
     </div>
 
-
-    <!-- Booking Form -->
+    <!-- SEAT BOOKING FORM -->
 
     <form
         id="booking-form"
@@ -82,159 +55,59 @@
         method="POST"
     >
 
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="{{ csrf_token() }}"
-        >
+        <input type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}">
 
-        <input
-            type="hidden"
-            name="selected_seats"
-            id="selected-seats"
-        >
+        <input type="hidden"
+        name="selected_seats"
+        id="selected-seats">
 
+        <!-- 3D SEAT LAYOUT -->
 
-        <!-- Front Section -->
+        <div class="cinema-auditorium">
 
-        <div class="seat-section">
+         <div class="cinema-seats">
 
-           
+    {% for row in 'ABCDEFGH' %}
 
-            <div class="seat-layout">
+        <div class="seat-row">
 
-                {% for row in 'AB' %}
+            <span class="row-label">{{ row }}</span>
 
-                <div class="seat-row">
+            {% for number in range(1, 13) %}
 
-                    <span class="row-label">{{ row }}</span>
+                {% set seat = row ~ number %}
 
-                    {% for number in range(1, 9) %}
+                {% if seat in booked_seats %}
 
-                        {% set seat = row ~ number %}
+                    <button type="button"
+                            class="seat occupied"
+                            disabled>
+                        {{ seat }}
+                    </button>
 
-                        {% if seat in booked_seats %}
+                {% else %}
 
-                        <button type="button"
-                                class="seat occupied"
-                                disabled>
-                            {{ seat }}
-                        </button>
+                    <button type="button"
+                            class="seat available"
+                            data-seat="{{ seat }}">
+                        {{ seat }}
+                    </button>
 
-                        {% else %}
+                {% endif %}
 
-                        <button type="button"
-                                class="seat available"
-                                data-seat="{{ seat }}">
-                            {{ seat }}
-                        </button>
-
-                        {% endif %}
-
-                    {% endfor %}
-
-                </div>
-
-                {% endfor %}
-
-            </div>
+            {% endfor %}
 
         </div>
 
+    {% endfor %}
 
-        <!-- Middle Section -->
-
-        <div class="seat-section">
-
-
-            <div class="seat-layout">
-
-                {% for row in 'CD' %}
-
-                <div class="seat-row">
-
-                    <span class="row-label">{{ row }}</span>
-
-                    {% for number in range(1, 9) %}
-
-                        {% set seat = row ~ number %}
-
-                        {% if seat in booked_seats %}
-
-                        <button type="button"
-                                class="seat occupied"
-                                disabled>
-                            {{ seat }}
-                        </button>
-
-                        {% else %}
-
-                        <button type="button"
-                                class="seat available"
-                                data-seat="{{ seat }}">
-                            {{ seat }}
-                        </button>
-
-                        {% endif %}
-
-                    {% endfor %}
-
-                </div>
-
-                {% endfor %}
-
-            </div>
+</div>   
 
         </div>
 
-
-        <!-- Rear Section -->
-
-        <div class="seat-section">
-
-          
-            <div class="seat-layout">
-
-                {% for row in 'E' %}
-
-                <div class="seat-row">
-
-                    <span class="row-label">{{ row }}</span>
-
-                    {% for number in range(1, 9) %}
-
-                        {% set seat = row ~ number %}
-
-                        {% if seat in booked_seats %}
-
-                        <button type="button"
-                                class="seat occupied"
-                                disabled>
-                            {{ seat }}
-                        </button>
-
-                        {% else %}
-
-                        <button type="button"
-                                class="seat available"
-                                data-seat="{{ seat }}">
-                            {{ seat }}
-                        </button>
-
-                        {% endif %}
-
-                    {% endfor %}
-
-                </div>
-
-                {% endfor %}
-
-            </div>
-
-        </div>
-
-
-        <!-- Booking Summary -->
+        <!-- BOOKING SUMMARY -->
 
         <div class="booking-summary">
 
@@ -246,11 +119,6 @@
             </p>
 
             <p>
-                Seats:
-                <span id="seat-numbers">None</span>
-            </p>
-
-            <p>
                 Total Amount:
                 ₹<span id="total-price">0</span>
             </p>
@@ -259,8 +127,7 @@
                 type="submit"
                 id="confirm-button"
                 class="confirm-btn"
-                disabled
-            >
+                disabled>
                 Confirm Booking
             </button>
 
@@ -273,19 +140,17 @@
 
 <script>
 
-const bookingForm = document.getElementById('booking-form');
-
-const seats = document.querySelectorAll('.seat.available');
+const seats = document.querySelectorAll('.cinema-seat.available');
 
 const selectedInput = document.getElementById('selected-seats');
 
 const seatCount = document.getElementById('seat-count');
 
-const seatNumbers = document.getElementById('seat-numbers');
-
 const totalPrice = document.getElementById('total-price');
 
 const confirmButton = document.getElementById('confirm-button');
+
+const bookingForm = document.getElementById('booking-form');
 
 const ticketPrice = Number(bookingForm.dataset.ticketPrice);
 
@@ -305,18 +170,25 @@ seats.forEach(function(seat) {
             );
 
             this.classList.remove('selected');
+
             this.classList.add('available');
 
-        } else {
+        }
+
+        else {
 
             if (selectedSeats.length >= 8) {
+
                 alert('Maximum 8 seats allowed.');
+
                 return;
+
             }
 
             selectedSeats.push(seatNumber);
 
             this.classList.remove('available');
+
             this.classList.add('selected');
 
         }
@@ -334,13 +206,11 @@ function updateSummary() {
 
     seatCount.textContent = selectedSeats.length;
 
-    seatNumbers.textContent =
-        selectedSeats.length ? selectedSeats.join(', ') : 'None';
-
     totalPrice.textContent =
-        (selectedSeats.length * ticketPrice).toFixed(2);
+        selectedSeats.length * ticketPrice;
 
-    confirmButton.disabled = selectedSeats.length === 0;
+    confirmButton.disabled =
+        selectedSeats.length === 0;
 
 }
 
@@ -361,4 +231,3 @@ bookingForm.addEventListener('submit', function(event) {
 
 </body>
 </html>
-```

@@ -762,14 +762,26 @@ footer p {
 
 .screen {
     max-width: 550px;
-    margin: 30px auto 55px;
-    padding: 12px;
-    background: #ddd;
+    margin: 40px auto 65px;
+
+    padding: 15px;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff,
+        #b8b8c8
+    );
+
     color: #171722;
+
     border-radius: 50% 50% 8px 8px;
+
     font-size: 13px;
     font-weight: bold;
-    box-shadow: 0 8px 30px rgba(167,139,250,0.25);
+
+    transform: perspective(400px) rotateX(-12deg);
+
+    box-shadow: 0 15px 35px rgba(167,139,250,0.3);
 }
 
 .seat-layout {
@@ -1969,12 +1981,64 @@ footer h3 {
 }
 /* FIX: SEAT ROW SPACING */
 
+/* 3D CINEMA SEAT LAYOUT */
+
 .seat-layout {
+    max-width: 750px;
+    margin: 50px auto;
+
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    margin: 35px auto;
-    max-width: 650px;
+    gap: 18px;
+
+    perspective: 1000px;
+    transform-style: preserve-3d;
+
+    transform: rotateX(15deg);
+
+    transition: transform 0.5s ease;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    transform-style: preserve-3d;
+}
+
+.seat {
+    width: 48px;
+    height: 42px;
+
+    border: none;
+    border-radius: 9px 9px 5px 5px;
+
+    color: white;
+    font-size: 12px;
+
+    transition: all 0.25s ease;
+}
+
+.seat.available {
+    background: #383849;
+    cursor: pointer;
+}
+
+.seat.available:hover {
+    background: #66509a;
+    transform: translateY(-5px);
+}
+
+.seat.selected {
+    background: #7954d8;
+    transform: translateY(-4px);
+}
+
+.seat.occupied {
+    background: #9c3f4b;
+    cursor: not-allowed;
 }
 
 .seat-row {
@@ -2006,4 +2070,370 @@ footer h3 {
         width: 36px;
         height: 36px;
     }
+}
+/* =================================
+   3D CINEMA SEAT SELECTION
+================================= */
+
+.cinema-screen-container {
+    max-width: 650px;
+    margin: 65px auto 80px;
+    perspective: 700px;
+    text-align: center;
+}
+
+.cinema-screen {
+    height: 65px;
+    width: 85%;
+    margin: auto;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff,
+        #b6a5ff
+    );
+
+    color: #171326;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    letter-spacing: 5px;
+
+    border-radius: 50% 50% 8px 8px;
+
+    transform: rotateX(-25deg);
+
+    box-shadow:
+        0 15px 40px rgba(167,139,250,0.4),
+        0 0 50px rgba(167,139,250,0.2);
+}
+
+.cinema-screen-container p {
+    margin-top: 15px;
+    color: #aaaaba;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+
+/* AUDITORIUM */
+
+.cinema-auditorium {
+    max-width: 850px;
+    margin: auto;
+
+    perspective: 1000px;
+
+    padding: 20px;
+}
+
+.cinema-seats {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    transform: rotateX(12deg);
+    transform-origin: center top;
+}
+
+
+/* SEAT ROWS */
+
+.cinema-row {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+}
+
+
+/* INDIVIDUAL SEATS */
+
+.cinema-seat {
+    width: 58px;
+    height: 48px;
+
+    border: none;
+    border-radius: 12px 12px 7px 7px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition: 
+        transform 0.25s,
+        background 0.25s,
+        box-shadow 0.25s;
+}
+
+
+/* SEAT BACK */
+
+.cinema-seat::before {
+    content: "";
+
+    position: absolute;
+
+    top: -8px;
+    left: 5px;
+    right: 5px;
+
+    height: 10px;
+
+    border-radius: 8px 8px 2px 2px;
+
+    background: rgba(255,255,255,0.18);
+}
+
+
+/* AVAILABLE */
+
+.cinema-seat.available {
+
+    background: linear-gradient(
+        145deg,
+        #25865a,
+        #145c3b
+    );
+
+    box-shadow:
+        0 5px 0 #0c3e29,
+        0 8px 12px rgba(0,0,0,0.4);
+}
+
+
+/* HOVER */
+
+.cinema-seat.available:hover {
+
+    transform: translateY(-7px);
+
+    background: linear-gradient(
+        145deg,
+        #35b879,
+        #197a4e
+    );
+
+}
+
+
+/* SELECTED */
+
+.cinema-seat.selected {
+
+    background: linear-gradient(
+        145deg,
+        #a78bfa,
+        #7040d5
+    );
+
+    box-shadow:
+        0 5px 0 #49218f,
+        0 8px 18px rgba(112,64,213,0.4);
+
+}
+
+
+/* BOOKED */
+
+.cinema-seat.occupied {
+
+    background: linear-gradient(
+        145deg,
+        #a34553,
+        #65212c
+    );
+
+    box-shadow:
+        0 5px 0 #40131b;
+
+    cursor: not-allowed;
+
+    opacity: 0.75;
+
+}
+
+
+/* LEGEND */
+
+.seat-legend {
+    gap: 30px;
+}
+
+.legend {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.legend.available {
+    background: #25865a;
+}
+
+.legend.selected {
+    background: #7954d8;
+}
+
+.legend.occupied {
+    background: #9c3f4b;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .cinema-row {
+        gap: 9px;
+    }
+
+    .cinema-seat {
+        width: 35px;
+        height: 36px;
+        font-size: 9px;
+    }
+
+    .cinema-seats {
+        gap: 18px;
+    }
+
+    .cinema-auditorium {
+        padding: 5px;
+    }
+
+}
+/* =================================
+   3D CINEMA SEATING
+================================= */
+
+.cinema-seats {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    perspective: 1000px;
+
+    transform-style: preserve-3d;
+
+    transform: rotateX(12deg);
+
+    padding: 30px 15px;
+
+}
+
+/* Individual rows */
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+    transform-style: preserve-3d;
+}
+
+/* Create cinema aisles */
+
+.seat-row .seat:nth-child(3),
+.seat-row .seat:nth-child(11) {
+    margin-right: 28px;
+}
+
+/* Seat appearance */
+
+.seat {
+    width: 48px;
+    height: 42px;
+
+    border-radius: 9px 9px 5px 5px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    transition: all 0.25s ease;
+
+    font-size: 11px;
+}
+
+/* Available seats */
+
+.seat.available {
+    background: linear-gradient(
+        145deg,
+        #20b879,
+        #087b52
+    );
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #075c40;
+}
+
+/* Selected seats */
+
+.seat.selected {
+    background: linear-gradient(
+        145deg,
+        #a78bfa,
+        #7040d5
+    );
+
+    box-shadow: 0 5px 0 #4c269e;
+}
+
+/* Booked seats */
+
+.seat.occupied {
+    background: linear-gradient(
+        145deg,
+        #ef5350,
+        #a51e32
+    );
+
+    box-shadow: 0 5px 0 #761627;
+}
+
+/* Hover effect */
+
+.seat.available:hover {
+    transform: translateY(-7px) scale(1.08);
+
+    background: #34d399;
+}
+
+/* Row labels */
+
+.row-label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* Responsive seating */
+
+@media(max-width: 750px) {
+
+    .cinema-seats {
+        overflow-x: auto;
+        transform: none;
+    }
+
+    .seat-row {
+        width: max-content;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 6px;
+    }
+
+    .seat {
+        width: 34px;
+        height: 34px;
+    }
+
 }

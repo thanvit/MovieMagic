@@ -105,7 +105,7 @@ def initialize_database():
                 show_date TEXT NOT NULL,
                 show_time TEXT NOT NULL,
                 ticket_price REAL NOT NULL,
-                total_seats INTEGER NOT NULL DEFAULT 40
+                total_seats INTEGER NOT NULL DEFAULT 96
             )
         """)
 
@@ -422,6 +422,7 @@ def home():
 @app.route("/movies")
 def movie_list():
     search = request.args.get("search", "").strip().lower()
+    show_date = request.args.get("show_date", "").strip()
     genre = request.args.get("genre", "").strip()
     language = request.args.get("language", "").strip()
     location = request.args.get("location", "").strip()
@@ -456,6 +457,7 @@ def movie_list():
         "movies.html",
         movies=filtered_movies,
         search=search,
+        selected_date=show_date,
         selected_genre=genre,
         selected_language=language,
         selected_location=location,
@@ -602,10 +604,9 @@ def confirm_booking(show_id):
 
     valid_seats = {
         f"{row}{number}"
-        for row in "ABCDE"
-        for number in range(1, 9)
+        for row in "ABCDEFGH"
+        for number in range(1, 13)
     }
-
     if (
         not selected_seats
         or len(selected_seats) > 8
