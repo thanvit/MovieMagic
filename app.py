@@ -4,7 +4,7 @@ import secrets
 import smtplib
 import ssl
 import sqlite3
-from datetime import date
+from datetime import date, datetime, timedelta
 from email.message import EmailMessage
 
 from flask import (
@@ -119,43 +119,60 @@ def initialize_database():
 
         connection.commit()
 
-        existing_shows = connection.execute(
-            "SELECT COUNT(*) FROM shows"
-        ).fetchone()[0]
+        sample_movies = [
+            (1, "Hyderabad"),
+            (2, "Hyderabad"),
+            (3, "Bangalore"),
+            (4, "Hyderabad"),
+            (5, "Chennai"),
+            (6, "Bangalore"),
+        ]
 
-        if existing_shows == 0:
-            sample_movies = [
-                (1, "Hyderabad"),
-                (2, "Hyderabad"),
-                (3, "Bangalore"),
-                (4, "Hyderabad"),
-                (5, "Chennai"),
-                (6, "Bangalore"),
-            ]
+        for movie_id, location in sample_movies:
 
-            for movie_id, location in sample_movies:
+            for day_offset in range(7):
+
+                show_date = (
+                    date.today() + timedelta(days=day_offset)
+                ).isoformat()
+
                 for show_time, ticket_price in [
                     ("14:00", 180),
                     ("18:30", 220),
                 ]:
-                    connection.execute(
+
+                    existing_show = connection.execute(
                         """
-                        INSERT INTO shows (
-                            movie_id, theatre, location, show_date,
-                            show_time, ticket_price, total_seats
-                        )
-                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                        SELECT id FROM shows
+                        WHERE movie_id = ?
+                        AND location = ?
+                        AND show_date = ?
+                        AND show_time = ?
                         """,
-                        (
-                            movie_id,
-                            "Movie Magic Central",
-                            location,
-                            date.today().isoformat(),
-                            show_time,
-                            ticket_price,
-                            40,
-                        ),
-                    )
+                        (movie_id, location, show_date, show_time)
+                    ).fetchone()
+
+                    if existing_show is None:
+
+                        connection.execute(
+                            """
+                            INSERT INTO shows (
+                                movie_id, theatre, location,
+                                show_date, show_time,
+                                ticket_price, total_seats
+                            )
+                            VALUES (?, ?, ?, ?, ?, ?, ?)
+                            """,
+                            (
+                                movie_id,
+                                "Movie Magic Central",
+                                location,
+                                show_date,
+                                show_time,
+                                ticket_price,
+                                40,
+                            ),
+                        )
 
         connection.commit()
 
