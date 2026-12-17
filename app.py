@@ -67,6 +67,24 @@ def get_db_connection():
 def initialize_database():
     connection = get_db_connection()
 
+    locations = {
+        "Hyderabad": [
+            "PVR Cinemas - Inorbit Mall",
+            "AMB Cinemas - Gachibowli",
+            "INOX - GSM Mall"
+        ],
+        "Bangalore": [
+            "PVR Cinemas - Orion Mall",
+            "INOX - Garuda Mall",
+            "Cinepolis - Royal Meenakshi Mall"
+        ],
+        "Chennai": [
+            "PVR Cinemas - VR Chennai",
+            "INOX - EA Mall",
+            "AGS Cinemas - T Nagar"
+        ]
+    }
+
     try:
         connection.execute("""
             CREATE TABLE IF NOT EXISTS users (
@@ -119,66 +137,67 @@ def initialize_database():
 
         connection.commit()
 
-        sample_movies = [
-            (1, "Hyderabad"),
-            (2, "Hyderabad"),
-            (3, "Bangalore"),
-            (4, "Hyderabad"),
-            (5, "Chennai"),
-            (6, "Bangalore"),
+        showtimes = [
+            ("10:00", 180),
+            ("13:30", 200),
+            ("17:00", 220),
+            ("20:30", 250)
         ]
 
-        for movie_id, location in sample_movies:
+        for movie in movies:
 
-            for day_offset in range(7):
+            for location, theatres in locations.items():
 
-                show_date = (
-                    date.today() + timedelta(days=day_offset)
-                ).isoformat()
+                for theatre in theatres:
 
-                for show_time, ticket_price in [
-                    ("14:00", 180),
-                    ("18:30", 220),
-                ]:
+                    for day in range(7):
 
-                    existing_show = connection.execute(
-                        """
-                        SELECT id FROM shows
-                        WHERE movie_id = ?
-                        AND location = ?
-                        AND show_date = ?
-                        AND show_time = ?
-                        """,
-                        (movie_id, location, show_date, show_time)
-                    ).fetchone()
+                        show_date = (
+                            date.today() + timedelta(days=day)
+                        ).isoformat()
 
-                    if existing_show is None:
+                        for show_time, price in showtimes:
 
-                        connection.execute(
-                            """
-                            INSERT INTO shows (
-                                movie_id, theatre, location,
-                                show_date, show_time,
-                                ticket_price, total_seats
-                            )
-                            VALUES (?, ?, ?, ?, ?, ?, ?)
-                            """,
-                            (
-                                movie_id,
-                                "Movie Magic Central",
-                                location,
+                            existing = connection.execute("""
+                                SELECT id FROM shows
+                                WHERE movie_id = ?
+                                AND theatre = ?
+                                AND show_date = ?
+                                AND show_time = ?
+                            """, (
+                                movie["id"],
+                                theatre,
                                 show_date,
-                                show_time,
-                                ticket_price,
-                                40,
-                            ),
-                        )
+                                show_time
+                            )).fetchone()
+
+                            if existing is None:
+
+                                connection.execute("""
+                                    INSERT INTO shows (
+                                        movie_id,
+                                        theatre,
+                                        location,
+                                        show_date,
+                                        show_time,
+                                        ticket_price,
+                                        total_seats
+                                    )
+                                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                                """, (
+                                    movie["id"],
+                                    theatre,
+                                    location,
+                                    show_date,
+                                    show_time,
+                                    price,
+                                    40
+                                ))
 
         connection.commit()
 
     finally:
         connection.close()
-
 
 
 
@@ -459,26 +478,57 @@ def movie_details(movie_id):
 
 @app.route("/book/<int:movie_id>")
 def showtimes(movie_id):
+
     if not session.get("user_id"):
         flash("Please login to book tickets.", "error")
         return redirect(url_for("login"))
 
     movie = find_movie(movie_id)
+
     if movie is None:
         abort(404)
 
+    selected_date = request.args.get("date", "")
+    selected_location = request.args.get("location", "")
+
     connection = get_db_connection()
+
     try:
-        shows = connection.execute(
-            """
+
+        query = """
             SELECT *
             FROM shows
             WHERE movie_id = ?
               AND show_date >= ?
-            ORDER BY show_date, show_time
-            """,
-            (movie_id, date.today().isoformat()),
+        """
+
+        params = [movie_id, date.today().isoformat()]
+
+        if selected_date:
+            query += " AND show_date = ?"
+            params.append(selected_date)
+
+        if selected_location:
+            query += " AND location = ?"
+            params.append(selected_location)
+
+        query += " ORDER BY show_date, show_time"
+
+        shows = connection.execute(
+            query,
+            params
         ).fetchall()
+
+        locations = connection.execute(
+            """
+            SELECT DISTINCT location
+            FROM shows
+            WHERE movie_id = ?
+            ORDER BY location
+            """,
+            (movie_id,)
+        ).fetchall()
+
     finally:
         connection.close()
 
@@ -486,6 +536,9 @@ def showtimes(movie_id):
         "showtimes.html",
         movie=movie,
         shows=shows,
+        locations=locations,
+        selected_date=selected_date,
+        selected_location=selected_location
     )
 
 

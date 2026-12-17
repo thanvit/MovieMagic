@@ -1,9 +1,13 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Select Showtime | Movie Magic</title>
+
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -16,47 +20,153 @@
 </nav>
 
 <section class="booking-header">
+
     <p class="tagline">YOUR CINEMA EXPERIENCE</p>
+
     <h1>{{ movie.title }}</h1>
-    <p>Select your preferred showtime.</p>
+
+    <p>Choose your city, theatre and preferred showtime.</p>
+
 </section>
 
 <section class="showtime-section">
 
     <h2>Available Showtimes</h2>
 
-    <div class="showtime-grid">
+    <!-- Showtime Filters -->
 
-        {% for show in shows %}
+    <form method="GET" class="show-filter-form">
 
-        <div class="show-card">
+        <div>
+            <label>Select Date</label>
 
-            <h3>{{ show.theatre }}</h3>
+            <input
+                type="date"
+                name="date"
+                value="{{ selected_date }}"
+                min="{{ '' }}"
+            >
+        </div>
 
-            <p>{{ show.location }}</p>
+        <div>
+            <label>Select City</label>
 
-            <p>{{ show.show_date }}</p>
+            <select name="location">
 
-            <h2>{{ show.show_time }}</h2>
+                <option value="">All Locations</option>
 
-            <p>₹{{ show.ticket_price }} per ticket</p>
+                {% for loc in locations %}
 
-            <a href="{{ url_for('seat_selection', show_id=show.id) }}"
-            class="book-btn">
-                Select Seats
-            </a>
+                <option
+                    value="{{ loc.location }}"
+                    {% if selected_location == loc.location %}selected{% endif %}
+                >
+                    {{ loc.location }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <button type="submit" class="book-btn">
+            Apply Filters
+        </button>
+
+        <a href="{{ url_for('showtimes', movie_id=movie.id) }}"
+           class="login-btn">
+            Reset
+        </a>
+
+    </form>
+
+    {% if shows %}
+
+        {% set locations = shows|map(attribute='location')|unique|list %}
+
+        {% for location in locations %}
+
+        <div class="location-group">
+
+            <h2 class="location-heading">
+                📍 {{ location }}
+            </h2>
+
+            {% set theatres = shows
+                |selectattr('location', 'equalto', location)
+                |map(attribute='theatre')
+                |unique
+                |list
+            %}
+
+            {% for theatre in theatres %}
+
+            <div class="theatre-group">
+
+                <h3 class="theatre-heading">
+                    {{ theatre }}
+                </h3>
+
+                <div class="showtime-grid">
+
+                    {% for show in shows %}
+
+                        {% if show.location == location
+                            and show.theatre == theatre %}
+
+                        <div class="show-card">
+
+                            <p class="show-date">
+                                {{ show.show_date }}
+                            </p>
+
+                            <h2>{{ show.show_time }}</h2>
+
+                            <p class="ticket-price">
+                                ₹{{ "%.2f"|format(show.ticket_price) }}
+                                per ticket
+                            </p>
+
+                            <p class="seat-info">
+                                Cinema Hall Experience
+                            </p>
+
+                            <a href="{{ url_for(
+                                'seat_selection',
+                                show_id=show.id
+                            ) }}" class="book-btn">
+
+                                Select Seats
+
+                            </a>
+
+                        </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
 
         </div>
 
-        {% else %}
-
-        <p>No showtimes available.</p>
-
         {% endfor %}
 
-    </div>
+    {% else %}
+
+        <div class="no-shows">
+            <h3>No Showtimes Available</h3>
+            <p>Please check again later.</p>
+        </div>
+
+    {% endif %}
 
 </section>
 
 </body>
 </html>
+```

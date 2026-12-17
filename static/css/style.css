@@ -1799,3 +1799,208 @@ footer h3 {
     position: relative;
     z-index: 1;
 }
+/* MULTIPLE LOCATIONS AND THEATRES */
+
+.showtime-section {
+    min-height: 500px;
+}
+
+.showtime-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.show-card {
+    background: linear-gradient(145deg, #211b38, #141424);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    transition: 0.3s;
+}
+
+.show-card:hover {
+    transform: translateY(-6px);
+    border-color: #ff4d8d;
+    box-shadow: 0 12px 30px rgba(255, 77, 141, 0.15);
+}
+
+.show-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.show-card .location-name {
+    color: #ff75a9;
+    font-weight: bold;
+}
+
+.show-card .show-time {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE SHOWTIMES */
+
+@media(max-width: 900px) {
+    .showtime-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .showtime-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* THREE-TIER CINEMA SEATING */
+
+.seat-category {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 22px;
+    background: #171629;
+    border: 1px solid #343044;
+    border-radius: 12px;
+}
+
+.seat-category h2 {
+    color: #ff75a9;
+    margin-bottom: 15px;
+}
+
+.seat-category p {
+    color: #aaaaba;
+    margin-bottom: 15px;
+}
+
+.seat.regular {
+    background: #383849;
+}
+
+.seat.premium {
+    background: #176b72;
+}
+
+.seat.balcony {
+    background: #7954d8;
+}
+
+.seat.selected {
+    background: #ff4d8d;
+}
+
+.seat.occupied {
+    background: #9c3f4b;
+}
+/* SHOWTIME FILTERS */
+
+.show-filter-form {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 25px;
+    margin: 25px 0 35px;
+
+    background: #171629;
+    border: 1px solid #343044;
+    border-radius: 12px;
+}
+
+.show-filter-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.show-filter-form label {
+    color: #c5c5d2;
+    font-size: 14px;
+}
+
+.show-filter-form input,
+.show-filter-form select {
+    padding: 12px 15px;
+
+    background: #211f35;
+    color: white;
+
+    border: 1px solid #45405e;
+    border-radius: 7px;
+
+    outline: none;
+}
+
+.show-filter-form input:focus,
+.show-filter-form select:focus {
+    border-color: #ff4d8d;
+}
+
+.show-filter-form input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.show-filter-form button {
+    border: none;
+    cursor: pointer;
+    margin: 0;
+}
+
+.show-filter-form a {
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+
+    .show-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .show-filter-form input,
+    .show-filter-form select {
+        width: 100%;
+    }
+
+}
+/* FIX: SEAT ROW SPACING */
+
+.seat-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 35px auto;
+    max-width: 650px;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.seat {
+    width: 48px;
+    height: 42px;
+    border-radius: 8px 8px 4px 4px;
+}
+
+/* Responsive spacing */
+
+@media (max-width: 750px) {
+    .seat-layout {
+        gap: 20px;
+    }
+
+    .seat-row {
+        gap: 7px;
+    }
+
+    .seat {
+        width: 36px;
+        height: 36px;
+    }
+}

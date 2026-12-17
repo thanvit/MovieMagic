@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,256 +14,351 @@
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-
-        <a href="/" class="logo">
-            MOVIE<span>MAGIC</span>
-        </a>
-
-        <a href="/movies" class="login-btn">
-            Movies
-        </a>
-
-    </nav>
+<nav class="navbar">
+    <a href="/" class="logo">MOVIE<span>MAGIC</span></a>
+    <a href="/movies" class="login-btn">Movies</a>
+</nav>
 
 
-    <!-- Seat Selection Section -->
-    <section class="seat-page">
+<section class="seat-page">
+
+    <div class="seat-heading">
+        <p class="tagline">YOUR CINEMA EXPERIENCE</p>
 
         <h1>{{ movie.title }}</h1>
 
         <p>
-            {{ show.theatre }} · {{ show.show_time }}
+            {{ show.theatre }} · {{ show.location }}
+        </p>
+
+        <p>
+            {{ show.show_date }} · {{ show.show_time }}
         </p>
 
         <p class="seat-price">
             Ticket Price: ₹{{ show.ticket_price }}
         </p>
+    </div>
 
 
-        <!-- Seat Legend -->
-        <div class="seat-legend">
+    <!-- Seat Legend -->
+    <div class="seat-legend">
 
-            <span>🟩 Available</span>
-            <span>🟪 Selected</span>
-            <span>🟥 Booked</span>
+    <span>
+        <i class="legend available"></i>
+        Available
+    </span>
 
-        </div>
+    <span>
+        <i class="legend selected"></i>
+        Selected
+    </span>
+
+    <span>
+        <i class="legend occupied"></i>
+        Booked
+    </span>
+
+</div>
 
 
-        <!-- Cinema Screen -->
+    <!-- Cinema Screen -->
+
+    <div class="cinema-screen-container">
         <div class="screen">
-            SCREEN THIS WAY
+            SCREEN
         </div>
 
-
-        <!-- Booking Form -->
-        <form
-    id="booking-form"
-    data-ticket-price="{{ show.ticket_price }}"
-    action="{{ url_for('confirm_booking', show_id=show.id) }}"
-    method="POST"
->
-
-            <!-- CSRF Security Token -->
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="{{ csrf_token() }}"
-            >
-
-            <!-- Selected Seats -->
-            <input
-                type="hidden"
-                name="selected_seats"
-                id="selected-seats"
-                value=""
-            >
+        <p>ALL EYES THIS WAY</p>
+    </div>
 
 
-            <!-- Seat Layout -->
+    <!-- Booking Form -->
+
+    <form
+        id="booking-form"
+        data-ticket-price="{{ show.ticket_price }}"
+        action="{{ url_for('confirm_booking', show_id=show.id) }}"
+        method="POST"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <input
+            type="hidden"
+            name="selected_seats"
+            id="selected-seats"
+        >
+
+
+        <!-- Front Section -->
+
+        <div class="seat-section">
+
+           
+
             <div class="seat-layout">
 
-                {% for row in 'ABCDE' %}
+                {% for row in 'AB' %}
 
-                    <div class="seat-row">
+                <div class="seat-row">
 
-                        <span class="row-label">
-                            {{ row }}
-                        </span>
+                    <span class="row-label">{{ row }}</span>
 
-                        {% for number in range(1, 9) %}
+                    {% for number in range(1, 9) %}
 
-                            {% set seat = row ~ number %}
+                        {% set seat = row ~ number %}
 
-                            {% if seat in booked_seats %}
+                        {% if seat in booked_seats %}
 
-                                <button
-                                    type="button"
-                                    class="seat occupied"
-                                    disabled
-                                >
-                                    {{ seat }}
-                                </button>
+                        <button type="button"
+                                class="seat occupied"
+                                disabled>
+                            {{ seat }}
+                        </button>
 
-                            {% else %}
+                        {% else %}
 
-                                <button
-                                    type="button"
-                                    class="seat available"
-                                    data-seat="{{ seat }}"
-                                >
-                                    {{ seat }}
-                                </button>
+                        <button type="button"
+                                class="seat available"
+                                data-seat="{{ seat }}">
+                            {{ seat }}
+                        </button>
 
-                            {% endif %}
+                        {% endif %}
 
-                        {% endfor %}
+                    {% endfor %}
 
-                    </div>
+                </div>
 
                 {% endfor %}
 
             </div>
 
+        </div>
 
-            <!-- Booking Summary -->
-            <div class="booking-summary">
 
-                <h2>Booking Summary</h2>
+        <!-- Middle Section -->
 
-                <p>
-                    Selected Seats:
-                    <span id="seat-count">0</span>
-                </p>
+        <div class="seat-section">
 
-                <p>
-                    Total Amount:
-                    ₹<span id="total-price">0</span>
-                </p>
 
-                <button
-                    type="submit"
-                    id="confirm-button"
-                    class="confirm-btn"
-                    disabled
-                >
-                    Confirm Booking
-                </button>
+            <div class="seat-layout">
+
+                {% for row in 'CD' %}
+
+                <div class="seat-row">
+
+                    <span class="row-label">{{ row }}</span>
+
+                    {% for number in range(1, 9) %}
+
+                        {% set seat = row ~ number %}
+
+                        {% if seat in booked_seats %}
+
+                        <button type="button"
+                                class="seat occupied"
+                                disabled>
+                            {{ seat }}
+                        </button>
+
+                        {% else %}
+
+                        <button type="button"
+                                class="seat available"
+                                data-seat="{{ seat }}">
+                            {{ seat }}
+                        </button>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                {% endfor %}
 
             </div>
 
-        </form>
-
-    </section>
+        </div>
 
 
-    <!-- Seat Selection JavaScript -->
-    <script>
+        <!-- Rear Section -->
 
-        const seats = document.querySelectorAll(
-            '.seat.available'
-        );
+        <div class="seat-section">
 
-        const selectedInput = document.getElementById(
-            'selected-seats'
-        );
+          
+            <div class="seat-layout">
 
-        const seatCount = document.getElementById(
-            'seat-count'
-        );
+                {% for row in 'E' %}
 
-        const totalPrice = document.getElementById(
-            'total-price'
-        );
+                <div class="seat-row">
 
-        const confirmButton = document.getElementById(
-            'confirm-button'
-        );
+                    <span class="row-label">{{ row }}</span>
 
-       const bookingForm = document.getElementById('booking-form');
+                    {% for number in range(1, 9) %}
+
+                        {% set seat = row ~ number %}
+
+                        {% if seat in booked_seats %}
+
+                        <button type="button"
+                                class="seat occupied"
+                                disabled>
+                            {{ seat }}
+                        </button>
+
+                        {% else %}
+
+                        <button type="button"
+                                class="seat available"
+                                data-seat="{{ seat }}">
+                            {{ seat }}
+                        </button>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Booking Summary -->
+
+        <div class="booking-summary">
+
+            <h2>Booking Summary</h2>
+
+            <p>
+                Selected Seats:
+                <span id="seat-count">0</span>
+            </p>
+
+            <p>
+                Seats:
+                <span id="seat-numbers">None</span>
+            </p>
+
+            <p>
+                Total Amount:
+                ₹<span id="total-price">0</span>
+            </p>
+
+            <button
+                type="submit"
+                id="confirm-button"
+                class="confirm-btn"
+                disabled
+            >
+                Confirm Booking
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<script>
+
+const bookingForm = document.getElementById('booking-form');
+
+const seats = document.querySelectorAll('.seat.available');
+
+const selectedInput = document.getElementById('selected-seats');
+
+const seatCount = document.getElementById('seat-count');
+
+const seatNumbers = document.getElementById('seat-numbers');
+
+const totalPrice = document.getElementById('total-price');
+
+const confirmButton = document.getElementById('confirm-button');
 
 const ticketPrice = Number(bookingForm.dataset.ticketPrice);
-        let selectedSeats = [];
+
+let selectedSeats = [];
 
 
-        // Handle seat selection
-        seats.forEach(function(seat) {
+seats.forEach(function(seat) {
 
-            seat.addEventListener('click', function() {
+    seat.addEventListener('click', function() {
 
-                const seatNumber = this.dataset.seat;
+        const seatNumber = this.dataset.seat;
 
-                if (selectedSeats.includes(seatNumber)) {
+        if (selectedSeats.includes(seatNumber)) {
 
-                    // Remove selected seat
-                    selectedSeats = selectedSeats.filter(
-                        function(item) {
-                            return item !== seatNumber;
-                        }
-                    );
+            selectedSeats = selectedSeats.filter(
+                item => item !== seatNumber
+            );
 
-                    this.classList.remove('selected');
-                    this.classList.add('available');
+            this.classList.remove('selected');
+            this.classList.add('available');
 
-                } else {
+        } else {
 
-                    // Maximum 8 seats
-                    if (selectedSeats.length >= 8) {
+            if (selectedSeats.length >= 8) {
+                alert('Maximum 8 seats allowed.');
+                return;
+            }
 
-                        alert('Maximum 8 seats allowed.');
+            selectedSeats.push(seatNumber);
 
-                        return;
-                    }
-
-                    // Add selected seat
-                    selectedSeats.push(seatNumber);
-
-                    this.classList.remove('available');
-                    this.classList.add('selected');
-
-                }
-
-                updateSummary();
-
-            });
-
-        });
-
-
-        // Update booking summary
-        function updateSummary() {
-
-            selectedInput.value = selectedSeats.join(',');
-
-            seatCount.textContent = selectedSeats.length;
-
-            totalPrice.textContent =
-                selectedSeats.length * ticketPrice;
-
-            confirmButton.disabled =
-                selectedSeats.length === 0;
+            this.classList.remove('available');
+            this.classList.add('selected');
 
         }
 
+        updateSummary();
 
-        // Prevent empty booking submission
-        document.getElementById('booking-form')
-            .addEventListener('submit', function(event) {
+    });
 
-                if (selectedSeats.length === 0) {
+});
 
-                    event.preventDefault();
 
-                    alert('Please select at least one seat.');
+function updateSummary() {
 
-                }
+    selectedInput.value = selectedSeats.join(',');
 
-            });
+    seatCount.textContent = selectedSeats.length;
 
-    </script>
+    seatNumbers.textContent =
+        selectedSeats.length ? selectedSeats.join(', ') : 'None';
+
+    totalPrice.textContent =
+        (selectedSeats.length * ticketPrice).toFixed(2);
+
+    confirmButton.disabled = selectedSeats.length === 0;
+
+}
+
+
+bookingForm.addEventListener('submit', function(event) {
+
+    if (selectedSeats.length === 0) {
+
+        event.preventDefault();
+
+        alert('Please select at least one seat.');
+
+    }
+
+});
+
+</script>
 
 </body>
-
 </html>
+```
